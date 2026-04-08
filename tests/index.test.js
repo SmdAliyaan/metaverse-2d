@@ -41,9 +41,18 @@ describe("Authentication", () => {
         const username = `Aliyaan-${Math.random()}`;
         const password = "123456";
 
-        const response = await axios.post(`${BACKEND_URL}/api/v1/signup`,{
+         await axios.post(`${BACKEND_URL}/api/v1/signup`,{
             username,
             password
         })
+
+        await axios.post(`${BACKEND_URL}/api/v1/signin`,{
+            username,
+            password
+        })
+
+        expect(response.status0).toBe(200);
+        
+        
     })
 })

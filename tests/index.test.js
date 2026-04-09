@@ -44,15 +44,29 @@ describe("Authentication", () => {
          await axios.post(`${BACKEND_URL}/api/v1/signup`,{
             username,
             password
-        })
+        });
 
         await axios.post(`${BACKEND_URL}/api/v1/signin`,{
             username,
             password
-        })
+        });
 
         expect(response.status0).toBe(200);
+        expect(response.body.token).toBeDefined();
         
-        
+    })
+
+    test('Signin fails if the username and password is incorrect', async () => {
+        const username = `Aliyaan-${Math.random()}`;
+        const  password = "123456"
+
+        await axios.post(`${BACKEND_URL}/api/v1/signup`);
+
+        const response = await axios.post(`${BACKEND_URL}/api/v1/signin`,{
+            username: "WrongUsername",
+            password
+        })
+
+        expect(response.statusCode).toBe(403);
     })
 })
